@@ -1,0 +1,2 @@
+# dfault-zellij
+Zellij Configuration
