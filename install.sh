@@ -1,9 +1,22 @@
 #!/usr/bin/env bash
+set -euo pipefail
+
+echo -e "dfault-zellij Installation [START]\n"
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
 
-echo -e "dfault-zellij Installation [START]\n"
+ZELLIJ_SRC="https://github.com/zellij-org/zellij/releases/latest/download/zellij-x86_64-unknown-linux-musl.tar.gz"
+ZELLIJ_DST="/tmp/zellij.tar.gz"
+LOCAL_BIN="$HOME/.local/bin"
+
+curl -fL "$ZELLIJ_SRC" -o "$ZELLIJ_DST"
+mkdir -p "$LOCAL_BIN"
+tar -xzf "$ZELLIJ_DST" -C "$LOCAL_BIN" zellij
+chmod +x "$LOCAL_BIN/zellij"
+rm -f "$ZELLIJ_DST"
+
+"$LOCAL_BIN/zellij" --version
 
 if [ -d "$CONFIG_DIR/zellij" ] && [ ! -L "$CONFIG_DIR/zellij" ]; then
     rm -rf -- "$CONFIG_DIR/zellij"
